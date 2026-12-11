@@ -1,218 +1,341 @@
-/* Design By Silwester */ 
-<!DOCTYPE html>
-<html lang="en">
- <head> 
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Free WIFI</title>
-  <style>
-    /* Design By Silwester */ 
+<!doctype html><html>
+  <head>
+    <meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+  </head>
+  <body>
+<title>WiFi access</title>
+<meta name="claude:search" content="A free WiFi registration form for guests to connect to a network. Visitors enter their name, mobile number, town, email and a passkey, then submit to join. Styled as a dark signal/network themed login card with a glowing accent, a show-passkey toggle and a floating contact logo link. Resembles a captive portal or guest WiFi sign-in page.">
+<style>
+  /* Layout concept: a single centered access card on a deep night-sky gradient,
+     with a faint radio-wave/signal motif behind it, echoing a router's network glow. */
+  :root{
+    --bg-top:#060b16;
+    --bg-bottom:#0a1f3d;
+    --card-bg:#101b2dee;
+    --card-border:#223252;
+    --field-bg:#0b1526;
+    --field-border:#2a3b57;
+    --field-border-focus:#4fd1c5;
+    --text:#e7edf5;
+    --text-dim:#92a2bc;
+    --accent:#4fd1c5;
+    --accent-strong:#2fb8ab;
+    --accent-contrast:#04221f;
+    --danger:#ff6b6b;
+    --shadow:0 20px 60px rgba(0,0,0,.45);
+    --font-display:'Space Grotesk',system-ui,sans-serif;
+    --font-body:'Inter',system-ui,sans-serif;
+    color-scheme: dark;
+  }
 
-    /* Base setup & gradient background */
-    body {
-        margin: 0;
-        padding: 20px;
-        min-height: 100vh;
-        background: linear-gradient(to bottom, #01060e, #0154b3);
-        font-family: Arial, sans-serif;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        box-sizing: border-box;
-    }
+  *{box-sizing:border-box}
 
-    h1 {
-        color: rgb(202, 201, 201);
-        text-align: center;
-        margin-bottom: 20px;
-    }
+  body{
+    min-height:100%;
+    background:
+      radial-gradient(60rem 60rem at 50% -10%, #12345f66, transparent 60%),
+      linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+    background-attachment:fixed;
+    font-family:var(--font-body);
+    color:var(--text);
+    padding-block:48px;
+    padding-left:max(16px, env(safe-area-inset-left,0px));
+    padding-right:max(16px, env(safe-area-inset-right,0px));
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow-x:hidden;
+  }
 
-    /* 1. Content form container box */
-    .form-box {
-        background-color: #356296fd;
-        padding: 35px;
-        border-radius: 12px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-        width: 100%;
-        max-width: 420px;
-        box-sizing: border-box;
-    }
+  /* faint concentric signal rings behind the card */
+  body::after{
+    content:"";
+    position:fixed;
+    top:50%; left:50%;
+    width:140vmax; height:140vmax;
+    transform:translate(-50%,-50%);
+    background:
+      repeating-radial-gradient(circle,
+        transparent 0 68px,
+        #4fd1c512 69px 70px,
+        transparent 71px 138px);
+    pointer-events:none;
+    z-index:0;
+  }
 
-    .form-box h2 {
-        margin-top: 0;
-        margin-bottom: 25px;
-        color: #222222;
-    }
+  .eyebrow{
+    position:relative;
+    z-index:1;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:var(--accent);
+    font-family:var(--font-display);
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
 
-    /* Form layout setup */
-    .Form-group {
-        margin-bottom: 20px;
-        text-align: left;
-    }
+  .eyebrow .dot{
+    width:8px; height:8px;
+    border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 0 0 rgba(79,209,197,.6);
+    animation:pulse 2.2s ease-out infinite;
+  }
 
-    .Form-group label {
-        display: block;
-        margin-bottom: 8px;
-        font-size: 14px;
-        font-weight: bold;
-        color: #0f0f0f;
-    }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(79,209,197,.55)}
+    70%{box-shadow:0 0 0 10px rgba(79,209,197,0)}
+    100%{box-shadow:0 0 0 0 rgba(79,209,197,0)}
+  }
 
-    /* Form input fields */
-    .Form-group input,
-    .Form-group textarea {
-        width: 100%;
-        padding: 12px;
-        border: 1px solid #a53c3c;
-        border-radius: 6px;
-        font-size: 14px;
-        box-sizing: border-box;
-        outline: none;
-        transition: border-color 0.3s ease;
-    }
+  h1{
+    position:relative;
+    z-index:1;
+    font-family:var(--font-display);
+    font-size:clamp(26px,5vw,34px);
+    font-weight:700;
+    letter-spacing:-0.01em;
+    text-align:center;
+    margin:0 0 28px;
+    text-wrap:balance;
+  }
 
-    .Form-group input:focus,
-    .Form-group textarea:focus {
-        border-color: #00ff2a;
-    }
+  .card{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:420px;
+    background:var(--card-bg);
+    border:1px solid var(--card-border);
+    border-radius:18px;
+    padding:30px;
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(6px);
+  }
 
-    /* 2. Bottom corner layout configuration */
-    .form-footer {
-        display: flex;
-        justify-content: flex-end;
-        margin-top: 30px;
-    }
+  .card h2{
+    margin:0 0 4px;
+    font-family:var(--font-display);
+    font-size:19px;
+    font-weight:600;
+    color:var(--text);
+  }
 
-    /* Submit button styling */
-    .submit-btn {
-        background-color: #013877;
-        color: #ffffff;
-        border: none;
-        padding: 12px 30px;
-        font-size: 16px;
-        font-weight: bold;
-        border-radius: 6px;
-        cursor: pointer;
-        transition: background-color 0.3s ease, transform 0.2s ease;
-    }
+  .card .sub{
+    margin:0 0 24px;
+    font-size:13px;
+    color:var(--text-dim);
+  }
 
-    .submit-btn:hover {
-        background-color: #007fd9;
-        transform: translateY(-2px);
-    }
+  .field{
+    margin-bottom:18px;
+    text-align:left;
+  }
 
-    /* Styling for the show passkey checkbox layout */
-    .checkbox-group {
-        display: flex;
-        align-items: center;
-        margin-top: 8px;
-        gap: 8px;
-    }
+  .field label{
+    display:block;
+    margin-bottom:7px;
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:.02em;
+    color:var(--text-dim);
+  }
 
-    .checkbox-group input {
-        width: auto;
-        cursor: pointer;
-    }
+  .field label .req{
+    color:var(--danger);
+    margin-left:2px;
+  }
 
-    .checkbox-group label {
-        display: inline;
-        font-size: 13px;
-        font-weight: normal;
-        color: #000000;
-        cursor: pointer;
-        margin: 0;
-    }
+  .field input{
+    width:100%;
+    padding:12px 14px;
+    background:var(--field-bg);
+    border:1px solid var(--field-border);
+    border-radius:9px;
+    color:var(--text);
+    font-size:14.5px;
+    font-family:var(--font-body);
+    outline:none;
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
 
-    /* Container that fixes the logo to the bottom right corner */
-    .floating-logo-container {
-        position: fixed; 
-        bottom: 20px;
-        right: 20px;
-        z-index: 9999;
-        display: block;
-    }
+  .field input::placeholder{color:#54637c}
 
-    /* Styling for the circular logo with shadow */
-    .floating-logo {
-        width: 60px;
-        height: 60px;
-        border-radius: 50%;
-        object-fit: cover;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
+  .field input:focus{
+    border-color:var(--field-border-focus);
+    box-shadow:0 0 0 3px rgba(79,209,197,.18);
+  }
 
-    /* Hover "pop-up" effect */
-    .floating-logo-container:hover .floating-logo {
-        transform: translateY(-6px) scale(1.08);
-        box-shadow: 0 18px 30px rgba(0, 0, 0, 0.35);
-    }
-  </style>
- </head>
- <body>
-    <h1>Register for Network</h1>
+  .field input:invalid:not(:placeholder-shown){
+    border-color:var(--danger);
+  }
 
-    <form class="form-box" action="https://api.staticforms.dev/submit" method="POST">
-        <h2>Fill the Blanks</h2>
+  .hint{
+    margin-top:6px;
+    font-size:11.5px;
+    color:var(--text-dim);
+  }
 
-        <input type="hidden" name="apiKey" value="sf_9e26da2818c2357c1ce7a263">
-        <input type="hidden" name="redirectTo" value="https://youtu.be/cmrdnxJBA0I?si=lvaeXQczaz2HFeVN">
+  .checkbox-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:10px;
+  }
 
-        <div class="Form-group">
-            <label for="name">Name<span style="color: red;">*</span></label>
-            <input type="text" id="name" name="name" placeholder="Enter Your Name" required>
-        </div>
+  .checkbox-row input{
+    width:16px; height:16px;
+    accent-color:var(--accent);
+    cursor:pointer;
+  }
 
-        <div class="Form-group">
-            <label for="phone">Mobile Number<span style="color: red;">*</span></label>
-            <input
-                type="tel"
-                id="phone"
-                name="phone" 
-                placeholder="eg:- 0712345678 OR +94712345678" 
-                pattern="^(0\d{9}|\+94\d{9})$" 
-                title="Must start with 0 followed by 9 digits (10 total) OR start with +94 followed by 9 digits (11 total)"
-                required>
-        </div>
+  .checkbox-row label{
+    font-size:12.5px;
+    color:var(--text-dim);
+    cursor:pointer;
+    margin:0;
+    font-weight:500;
+  }
 
-        <div class="Form-group">
-            <label for="town">Town<span style="color: red;">*</span></label>
-            <input type="text" id="town" name="town" placeholder="Enter Your Town" required>
-        </div>
+  .submit-row{
+    margin-top:26px;
+  }
 
-        <div class="Form-group">
-            <label for="email">Email Address<span style="color: red;">*</span></label>
-            <input type="email" id="email" name="email" placeholder="Enter Your Email" required>
-        </div>
+  .submit-btn{
+    width:100%;
+    background:linear-gradient(135deg, var(--accent), var(--accent-strong));
+    color:var(--accent-contrast);
+    border:none;
+    padding:13px 20px;
+    font-size:15px;
+    font-family:var(--font-display);
+    font-weight:700;
+    letter-spacing:.01em;
+    border-radius:9px;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
+  }
 
-        <div class="Form-group">
-            <label for="passkey">Passkey<span style="color: red;">*</span></label>
-            <input type="password" id="passkey" name="Passkey" placeholder="Enter Your Passkey" autocomplete="off" required>
+  .submit-btn:hover{
+    filter:brightness(1.06);
+    transform:translateY(-1px);
+    box-shadow:0 10px 24px rgba(79,209,197,.25);
+  }
 
-            <div class="checkbox-group">
-                <input type="checkbox" id="togglepasskey" onclick="togglePasskeyVisibility()">
-                <label for="togglepasskey">Show Passkey</label>
-            </div>
-        </div>
-        
-        <div class="form-footer">
-            <button type="submit" class="submit-btn">Submit</button>
-        </div>
-    </form>
+  .submit-btn:active{
+    transform:translateY(0);
+  }
 
-    <a href="https://t.me/silwestercom" class="floating-logo-container" aria-label="logo">
-        <!-- Tip: Move this image into your project folder (e.g. ./logo.jpg) so it loads when hosted online -->
-        <img src="https://github.com/ddulshan315/freewifi/blob/main/photo_2026-03-28_12-37-54.jpg?raw=true" alt="company logo" class="floating-logo">
-    </a> 
+  .footnote{
+    position:relative;
+    z-index:1;
+    margin-top:18px;
+    font-size:12px;
+    color:var(--text-dim);
+    text-align:center;
+    max-width:380px;
+  }
 
-    <script>
-        function togglePasskeyVisibility() {
-            const passkeyField = document.getElementById("passkey");
-            const checkbox = document.getElementById("togglepasskey");
+  .floating-logo-container{
+    position:fixed;
+    bottom:calc(20px + env(safe-area-inset-bottom,0px));
+    right:calc(20px + env(safe-area-inset-right,0px));
+    z-index:20;
+  }
 
-            passkeyField.type = checkbox.checked ? "text" : "password";
-        }
-    </script>
- </body>
-</html>
+  .floating-logo{
+    display:block;
+    width:56px;
+    height:56px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid var(--card-border);
+    box-shadow:0 6px 18px rgba(0,0,0,.4);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+
+  .floating-logo-container:hover .floating-logo{
+    transform:translateY(-5px) scale(1.07);
+    box-shadow:0 14px 28px rgba(0,0,0,.5);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .eyebrow .dot{animation:none}
+    .submit-btn, .floating-logo{transition:none}
+  }
+</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+
+<div class="eyebrow"><span class="dot"></span> Guest network</div>
+<h1>Register for WiFi access</h1>
+
+<form class="card" id="wifi-form" action="https://api.staticforms.dev/submit" method="POST">
+  <h2>Fill in your details</h2>
+  <p class="sub">Takes less than a minute — you'll get a passkey to connect.</p>
+
+  <input type="hidden" name="apiKey" value="sf_9e26da2818c2357c1ce7a263">
+  <input type="hidden" name="redirectTo" value="https://youtu.be/cmrdnxJBA0I?si=lvaeXQczaz2HFeVN">
+
+  <div class="field">
+    <label for="name">Name<span class="req">*</span></label>
+    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+  </div>
+
+  <div class="field">
+    <label for="phone">Mobile number<span class="req">*</span></label>
+    <input
+      type="tel"
+      id="phone"
+      name="phone"
+      placeholder="0712345678 or +94712345678"
+      pattern="^(0\d{9}|\+94\d{9})$"
+      title="Must start with 0 followed by 9 digits (10 total) OR start with +94 followed by 9 digits (11 total)"
+      required>
+  </div>
+
+  <div class="field">
+    <label for="town">Town<span class="req">*</span></label>
+    <input type="text" id="town" name="town" placeholder="Enter your town" required>
+  </div>
+
+  <div class="field">
+    <label for="email">Email address<span class="req">*</span></label>
+    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+  </div>
+
+  <div class="field">
+    <label for="passkey">Passkey<span class="req">*</span></label>
+    <input type="password" id="passkey" name="Passkey" placeholder="Enter your passkey" autocomplete="off" required>
+
+    <div class="checkbox-row">
+      <input type="checkbox" id="togglepasskey">
+      <label for="togglepasskey">Show passkey</label>
+    </div>
+  </div>
+
+  <div class="submit-row">
+    <button type="submit" class="submit-btn">Connect</button>
+  </div>
+</form>
+
+<p class="footnote">By connecting, you agree to use this network responsibly.</p>
+
+<a href="https://t.me/silwestercom" class="floating-logo-container" aria-label="Contact on Telegram" target="_blank" rel="noopener">
+  <img src="https://github.com/ddulshan315/freewifi/blob/main/photo_2026-03-28_12-37-54.jpg?raw=true" alt="Company logo" class="floating-logo">
+</a>
+
+<script>
+  document.getElementById('togglepasskey').addEventListener('change', function () {
+    document.getElementById('passkey').type = this.checked ? 'text' : 'password';
+  });
+</script>
+
+</body></html>
